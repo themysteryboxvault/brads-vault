@@ -298,6 +298,55 @@ function ProductCard({ product, addToCart }) {
   );
 }
 
+function CustomerSupport() {
+  const supportEmail = "themysteryboxvault@gmail.com";
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = "Mystery Box Vault: " + data.get("topic");
+    const body = [
+      "Name: " + data.get("name"),
+      "Order number: " + (data.get("order") || "Not provided"),
+      "",
+      data.get("message"),
+    ].join("\n");
+    window.location.href = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  return (
+    <section className="section" id="support">
+      <div className="section-heading">
+        <span className="eyebrow">WE'RE HERE TO HELP</span>
+        <h2>Customer Support</h2>
+        <p>Have a concern, a question, or an unusual request for your mystery box? We'd love to hear from you.</p>
+      </div>
+      <form className="exclusive-form" onSubmit={handleSubmit}>
+        <label htmlFor="support-name">Your Name</label>
+        <input id="support-name" name="name" type="text" autoComplete="name" maxLength={100} required />
+        <label htmlFor="support-topic">How can we help?</label>
+        <select id="support-topic" name="topic" defaultValue="" required>
+          <option value="" disabled>Select a topic</option>
+          <option>General Question</option>
+          <option>Order Concern</option>
+          <option>Special or Unusual Request</option>
+          <option>Shipping Question</option>
+          <option>Other</option>
+        </select>
+        <label htmlFor="support-order">Order Number (Optional)</label>
+        <input id="support-order" name="order" type="text" maxLength={100} />
+        <label htmlFor="support-message">Your Message</label>
+        <textarea id="support-message" name="message" rows={5} maxLength={1500} required placeholder="Tell us how we can help..." />
+        <button className="gold-button full-width" type="submit">Open Email to Send</button>
+        <small className="muted">Opens your email app with your message ready to send. Please do not include payment card details or passwords.</small>
+        <small className="muted" style={{overflowWrap: "anywhere"}}>
+          Or email us directly at <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
+        </small>
+      </form>
+    </section>
+  );
+}
+
 function ContestCountdown() {
   const [remaining, setRemaining] = useState(0);
 
@@ -431,6 +480,7 @@ function App() {
             <Link to="/#how-it-works">How It Works</Link>
             <Link to="/#contest">Monthly Contest</Link>
             <Link to="/#faq">FAQ</Link>
+            <Link to="/#support">Contact</Link>
           </nav>
 
           <Link className="cart-button" to="/#cart">
@@ -736,6 +786,8 @@ function App() {
                       </details>
                     </div>
                   </section>
+
+                  <CustomerSupport />
                 </>
               }
             />
@@ -755,6 +807,7 @@ function App() {
             <Link to="/#exclusive-vault">Exclusive Vault</Link>
             <Link to="/#contest">Contest</Link>
             <Link to="/#faq">FAQ & Returns Policy</Link>
+            <Link to="/#support">Customer Support</Link>
           </div>
 
           <p className="footer-hashtag">#UnlockTheVault</p>
